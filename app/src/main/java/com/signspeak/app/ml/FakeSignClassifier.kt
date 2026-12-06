@@ -1,20 +1,22 @@
 package com.signspeak.app.ml
 
-import com.signspeak.app.data.model.SignCatalog
-import kotlin.text.get
-
 /**
- * Temporary classifier so Tayyaba can build and test the Translate screen
- * before the real model is ready. It cycles through the supported signs.
- * Tooba replaces this with the real TFLite classifier later.
+ * Temporary classifier for building and testing the Translate screen without the model.
+ * It ignores the frames and cycles through the words. Replace it with TfliteSignClassifier.
  */
-class FakeSignClassifier : SignClassifier {
-    private var counter = 0
+class FakeSignClassifier(
+    private val words: List<String> = listOf("hello", "thankyou", "please", "yes", "no", "bye")
+) : SignClassifier {
+    private var calls = 0
 
-    override fun classify(landmarks: FloatArray): SignPrediction? {
-        val signs = SignCatalog.signs
-        if (signs.isEmpty()) return null
-        val sign = signs[(counter++ / 30) % signs.size] // changes every ~30 frames
-        return SignPrediction(label = sign.label, confidence = 0.9f)
+    override fun addFrame(left: FloatArray?, right: FloatArray?, timestampMs: Long) {}
+
+    override fun predict(): SignPrediction? {
+        if (words.isEmpty()) return null
+        return SignPrediction(words[(calls++ / 10) % words.size], 0.9f)
+    }
+
+    override fun reset() {
+        calls = 0
     }
 }

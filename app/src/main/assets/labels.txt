@@ -1,0 +1,15 @@
+hello
+bye
+thankyou
+please
+yes
+no
+morning
+night
+fine
+where
+who
+why
+wait
+hungry
+water

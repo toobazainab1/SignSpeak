@@ -1,15 +1,25 @@
 package com.signspeak.app.ml
 
 data class SignPrediction(
-    val label: String,      // must match Sign.label in SignCatalog
+    val label: String,      // one of the 15 words in labels.txt, e.g. "hello"
     val confidence: Float   // 0.0 to 1.0
 )
 
 /**
- * Contract between the camera screen (Tayyaba) and the ML model (Tooba).
- * landmarks = 21 hand points x (x, y, z) = 63 floats, normalized (MediaPipe output).
- * Returns null when nothing is recognized.
+ * Contract between the Translate screen (Tayyaba) and the ML model (Tooba).
+ *
+ * Usage, for every camera frame after MediaPipe Hand Landmarker has run:
+ *   classifier.addFrame(left, right, System.currentTimeMillis())
+ * and every ~200 ms:
+ *   val prediction = classifier.predict()
+ *
+ * left / right = 21 landmarks x (x, y, z) = 63 floats, exactly as MediaPipe returns
+ * them (normalized coordinates, no pixel conversion, no flipping).
+ * Pass null for a hand that is not visible in this frame.
  */
 interface SignClassifier {
-    fun classify(landmarks: FloatArray): SignPrediction?
+    fun addFrame(left: FloatArray?, right: FloatArray?, timestampMs: Long)
+    fun predict(): SignPrediction?
+    fun reset()
+    fun close() {}
 }
