@@ -8,6 +8,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.signspeak.app.ui.screens.PlaceholderScreen
+import com.signspeak.app.ui.screens.TranslateScreen
 
 // Each owner replaces ONLY their own placeholder line(s):
 //  Rabia   -> SPLASH, ONBOARDING, HOME, LEARN_SIGNS, SIGN_DETAIL
@@ -25,7 +26,7 @@ fun AppNavHost(modifier: Modifier = Modifier) {
         composable(Routes.SPLASH) { PlaceholderScreen("Splash") }
         composable(Routes.ONBOARDING) { PlaceholderScreen("Onboarding") }
         composable(Routes.HOME) { PlaceholderScreen("Home") }
-        composable(Routes.TRANSLATE) { PlaceholderScreen("Translate") }
+        composable(Routes.TRANSLATE) { TranslateScreen() }
         composable(Routes.LEARN_SIGNS) { PlaceholderScreen("Learn Signs") }
         composable(
             route = Routes.SIGN_DETAIL,
