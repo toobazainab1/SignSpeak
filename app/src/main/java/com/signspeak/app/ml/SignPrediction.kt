@@ -1,4 +1,6 @@
 package com.signspeak.app.ml
 
-class SignPrediction {
-}
+data class SignPrediction(
+    val label: String,
+    val confidence: Float
+)
