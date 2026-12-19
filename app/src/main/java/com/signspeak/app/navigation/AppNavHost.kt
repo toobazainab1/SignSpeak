@@ -11,6 +11,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.signspeak.app.data.local.OnboardingPrefs
 import com.signspeak.app.ui.screens.PlaceholderScreen
+import com.signspeak.app.ui.screens.TranslateScreen
 import com.signspeak.app.ui.screens.home.HomeScreen
 import com.signspeak.app.ui.screens.learn.LearnSignsScreen
 import com.signspeak.app.ui.screens.learn.SignDetailScreen
@@ -18,9 +19,8 @@ import com.signspeak.app.ui.screens.onboarding.OnboardingScreen
 import com.signspeak.app.ui.screens.splash.SplashScreen
 
 // Each owner replaces ONLY their own lines:
-//  Tayyaba -> TRANSLATE
-//  Eman    -> HISTORY, SETTINGS, HELP, ABOUT
-// (SPLASH, ONBOARDING, HOME, LEARN_SIGNS and SIGN_DETAIL are finished.)
+//  Eman -> HISTORY, SETTINGS, HELP, ABOUT
+// (SPLASH, ONBOARDING, HOME, TRANSLATE, LEARN_SIGNS and SIGN_DETAIL are finished.)
 @Composable
 fun AppNavHost(modifier: Modifier = Modifier) {
     val navController = rememberNavController()
@@ -53,7 +53,7 @@ fun AppNavHost(modifier: Modifier = Modifier) {
                 onHelp = { navController.navigate(Routes.HELP) }
             )
         }
-        composable(Routes.TRANSLATE) { PlaceholderScreen("Translate") }
+        composable(Routes.TRANSLATE) { TranslateScreen() }
         composable(Routes.LEARN_SIGNS) {
             LearnSignsScreen(
                 onBack = { navController.popBackStack() },

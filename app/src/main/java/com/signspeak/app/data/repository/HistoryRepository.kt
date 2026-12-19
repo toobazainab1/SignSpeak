@@ -4,19 +4,38 @@ import com.signspeak.app.data.local.HistoryDao
 import com.signspeak.app.data.local.HistoryEntity
 import kotlinx.coroutines.flow.Flow
 
-// The ONLY class the UI should use for history. Nobody else writes database code.
+// The ONLY class the UI should use for history.
+// All database operations are handled here.
 class HistoryRepository(private val dao: HistoryDao) {
 
+    // Observe all saved translations (newest first).
     val history: Flow<List<HistoryEntity>> = dao.getAll()
 
-    suspend fun saveTranslation(text: String) {
-        val clean = text.trim()
-        if (clean.isNotEmpty()) {
-            dao.insert(HistoryEntity(text = clean, timestamp = System.currentTimeMillis()))
+    // Save a translated sentence.
+    suspend fun saveTranslation(text: String): Boolean {
+        val cleanText = text.trim()
+
+        if (cleanText.isBlank()) {
+            return false
         }
+
+        dao.insert(
+            HistoryEntity(
+                text = cleanText,
+                timestamp = System.currentTimeMillis()
+            )
+        )
+
+        return true
     }
 
-    suspend fun delete(id: Long) = dao.deleteById(id)
+    // Delete one translation using its ID.
+    suspend fun delete(id: Long) {
+        dao.deleteById(id)
+    }
 
-    suspend fun clearAll() = dao.deleteAll()
+    // Delete all saved translations.
+    suspend fun clearAll() {
+        dao.deleteAll()
+    }
 }
