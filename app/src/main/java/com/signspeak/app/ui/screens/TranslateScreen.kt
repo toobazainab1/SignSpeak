@@ -33,7 +33,7 @@ import kotlinx.coroutines.launch
 import java.util.Locale
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
-
+import com.signspeak.app.data.model.SignCatalog
 @Composable
 fun TranslateScreen() {
     val context = LocalContext.current
@@ -140,7 +140,9 @@ fun TranslateScreen() {
                         CameraPreview(
                             modifier = Modifier.fillMaxSize(),
 
-                            onWordDetected = { word ->
+                            onWordDetected = { id ->
+                                // Show the readable label ("Thank you"), not the model id ("thankyou")
+                                val word = SignCatalog.byId(id)?.label ?: id
                                 translatedText =
                                     if (translatedText.isBlank()) {
                                         word
